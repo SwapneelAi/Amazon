@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="9" passed="8" failed="1" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-29T23:33:17 IST" name="Amazon Automation Suite" finished-at="2026-10-29T23:33:53 IST" duration-ms="36178">
+    <groups>
+      <group name="REGRESSION">
+        <method signature="LoginTest.continueWithValidMobileNumber(java.lang.String)[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="continueWithValidMobileNumber" class="tests.LoginTest"/>
+        <method signature="LoginTest.continueWithValidRegisteredEmail(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="continueWithValidRegisteredEmail" class="tests.LoginTest"/>
+        <method signature="LoginTest.verifyAmazonLogoDisplayed()[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="verifyAmazonLogoDisplayed" class="tests.LoginTest"/>
+        <method signature="LoginTest.verifyBlankEmailMobileValidation()[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="verifyBlankEmailMobileValidation" class="tests.LoginTest"/>
+        <method signature="LoginTest.verifyContinueButtonDisplayedAndEnabled()[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="verifyContinueButtonDisplayedAndEnabled" class="tests.LoginTest"/>
+        <method signature="LoginTest.verifyEmailWithoutValidDomain()[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="verifyEmailWithoutValidDomain" class="tests.LoginTest"/>
+        <method signature="LoginTest.verifyInvalidEmailFormat()[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="verifyInvalidEmailFormat" class="tests.LoginTest"/>
+        <method signature="LoginTest.verifyMobileOrEmailFieldLabel()[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="verifyMobileOrEmailFieldLabel" class="tests.LoginTest"/>
+        <method signature="LoginTest.verifySignInPageLoads()[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="verifySignInPageLoads" class="tests.LoginTest"/>
+      </group> <!-- REGRESSION -->
+      <group name="SANITY">
+        <method signature="LoginTest.verifyAmazonLogoDisplayed()[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="verifyAmazonLogoDisplayed" class="tests.LoginTest"/>
+        <method signature="LoginTest.verifyBlankEmailMobileValidation()[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="verifyBlankEmailMobileValidation" class="tests.LoginTest"/>
+        <method signature="LoginTest.verifyEmailWithoutValidDomain()[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="verifyEmailWithoutValidDomain" class="tests.LoginTest"/>
+        <method signature="LoginTest.verifyInvalidEmailFormat()[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="verifyInvalidEmailFormat" class="tests.LoginTest"/>
+      </group> <!-- SANITY -->
+      <group name="SMOKE">
+        <method signature="LoginTest.continueWithValidMobileNumber(java.lang.String)[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="continueWithValidMobileNumber" class="tests.LoginTest"/>
+        <method signature="LoginTest.continueWithValidRegisteredEmail(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="continueWithValidRegisteredEmail" class="tests.LoginTest"/>
+        <method signature="LoginTest.verifyContinueButtonDisplayedAndEnabled()[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="verifyContinueButtonDisplayedAndEnabled" class="tests.LoginTest"/>
+        <method signature="LoginTest.verifyMobileOrEmailFieldLabel()[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="verifyMobileOrEmailFieldLabel" class="tests.LoginTest"/>
+        <method signature="LoginTest.verifySignInPageLoads()[pri:0, instance:tests.LoginTest@4d0d9fe7]" name="verifySignInPageLoads" class="tests.LoginTest"/>
+      </group> <!-- SMOKE -->
+    </groups>
+    <test started-at="2026-10-29T23:33:17 IST" name="Login Tests" finished-at="2026-10-29T23:33:53 IST" duration-ms="36178">
+      <class name="tests.LoginTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:17 IST" name="setUp" finished-at="2026-10-29T23:33:22 IST" duration-ms="5472" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:17 IST" name="setUp" finished-at="2026-10-29T23:33:22 IST" duration-ms="4827" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:17 IST" name="setUp" finished-at="2026-10-29T23:33:22 IST" duration-ms="5259" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:17 IST" name="setUp" finished-at="2026-10-29T23:33:21 IST" duration-ms="3807" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:17 IST" name="setUp" finished-at="2026-10-29T23:33:21 IST" duration-ms="3762" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:17 IST" name="setUp" finished-at="2026-10-29T23:33:21 IST" duration-ms="4236" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:17 IST" name="setUp" finished-at="2026-10-29T23:33:23 IST" duration-ms="5725" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:18 IST" name="setUp" finished-at="2026-10-29T23:33:23 IST" duration-ms="5095" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:18 IST" name="setUp" finished-at="2026-10-29T23:33:23 IST" duration-ms="5444" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyContinueButtonDisplayedAndEnabled()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:21 IST" name="verifyContinueButtonDisplayedAndEnabled" description="TC-04 - Verify Continue button" finished-at="2026-10-29T23:33:29 IST" duration-ms="8757" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyContinueButtonDisplayedAndEnabled -->
+        <test-method signature="verifyEmailWithoutValidDomain()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:21 IST" name="verifyEmailWithoutValidDomain" description="TC-09 - Verify email without valid domain" finished-at="2026-10-29T23:33:30 IST" duration-ms="9271" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyEmailWithoutValidDomain -->
+        <test-method signature="verifyBlankEmailMobileValidation()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:21 IST" name="verifyBlankEmailMobileValidation" description="TC-07 - Verify behavior when input field is blank" finished-at="2026-10-29T23:33:30 IST" duration-ms="8940" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyBlankEmailMobileValidation -->
+        <test-method signature="verifySignInPageLoads()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:22 IST" name="verifySignInPageLoads" description="TC-01 - Verify sign-in page loads" finished-at="2026-10-29T23:33:31 IST" duration-ms="8963" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySignInPageLoads -->
+        <test-method signature="verifyAmazonLogoDisplayed()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:22 IST" name="verifyAmazonLogoDisplayed" description="TC-02 - Verify Amazon logo" finished-at="2026-10-29T23:33:30 IST" duration-ms="7886" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyAmazonLogoDisplayed -->
+        <test-method signature="verifyMobileOrEmailFieldLabel()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:22 IST" name="verifyMobileOrEmailFieldLabel" description="TC-03 - Verify mobile/email field label" finished-at="2026-10-29T23:33:31 IST" duration-ms="8299" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyMobileOrEmailFieldLabel -->
+        <test-method signature="verifyInvalidEmailFormat()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:23 IST" name="verifyInvalidEmailFormat" description="TC-08 - Verify invalid email format" finished-at="2026-10-29T23:33:31 IST" duration-ms="8378" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyInvalidEmailFormat -->
+        <test-method signature="continueWithValidRegisteredEmail(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:23 IST" name="continueWithValidRegisteredEmail" description="TC-05 - Continue with valid registered email" data-provider="validEmailData" finished-at="2026-10-29T23:33:53 IST" duration-ms="30028" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[TC-05]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Continue with valid registered email]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[deshpandeswapneel9@gmail.com]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[Valid registered email]]>
+              </value>
+            </param>
+            <param index="5">
+              <value>
+                <![CDATA[User should proceed to the next authentication step]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.openqa.selenium.TimeoutException">
+            <message>
+              <![CDATA[Expected condition failed: waiting for visibility of element located by By.xpath: //input[@id='ap_password'] (tried for 20 second(s) with 500 milliseconds interval)
+Build info: version: '4.39.0', revision: '126f156aee'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.7'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 155.0.8059.82, chrome: {chromedriverVersion: 155.0.8059.84 (5869fe313571..., userDataDir: C:\windows\SystemTemp\scope...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64109}, goog:processID: 2260, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64109/devtoo..., se:cdpVersion: 155.0.8059.82, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 67d81a15ae149cabf8632816b927eda6]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element located by By.xpath: //input[@id='ap_password'] (tried for 20 second(s) with 500 milliseconds interval)
+Build info: version: '4.39.0', revision: '126f156aee'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.7'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 155.0.8059.82, chrome: {chromedriverVersion: 155.0.8059.84 (5869fe313571..., userDataDir: C:\windows\SystemTemp\scope...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64109}, goog:processID: 2260, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64109/devtoo..., se:cdpVersion: 155.0.8059.82, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 67d81a15ae149cabf8632816b927eda6
+at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+at pages.BasePage.isDisplayed(BasePage.java:56)
+at pages.LoginPage.isPasswordFieldDisplayed(LoginPage.java:74)
+at tests.LoginTest.continueWithValidRegisteredEmail(LoginTest.java:72)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+at org.testng.internal.thread.graph.TestNGFutureTask.run(TestNGFutureTask.java:22)
+at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+at java.base/java.lang.Thread.run(Thread.java:1583)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.openqa.selenium.TimeoutException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- continueWithValidRegisteredEmail -->
+        <test-method signature="continueWithValidMobileNumber(java.lang.String)[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:23 IST" name="continueWithValidMobileNumber" description="TC-06 - Continue with valid mobile number" data-provider="validMobileData" finished-at="2026-10-29T23:33:33 IST" duration-ms="9629" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[9623239108]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- continueWithValidMobileNumber -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:29 IST" name="tearDown" finished-at="2026-10-29T23:33:30 IST" duration-ms="765" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:30 IST" name="tearDown" finished-at="2026-10-29T23:33:31 IST" duration-ms="649" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:30 IST" name="tearDown" finished-at="2026-10-29T23:33:31 IST" duration-ms="607" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:30 IST" name="tearDown" finished-at="2026-10-29T23:33:31 IST" duration-ms="632" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:31 IST" name="tearDown" finished-at="2026-10-29T23:33:31 IST" duration-ms="200" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:31 IST" name="tearDown" finished-at="2026-10-29T23:33:31 IST" duration-ms="220" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:31 IST" name="tearDown" finished-at="2026-10-29T23:33:31 IST" duration-ms="117" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:33 IST" name="tearDown" finished-at="2026-10-29T23:33:33 IST" duration-ms="160" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.LoginTest@4d0d9fe7]" started-at="2026-10-29T23:33:53 IST" name="tearDown" finished-at="2026-10-29T23:33:53 IST" duration-ms="242" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- tests.LoginTest -->
+    </test> <!-- Login Tests -->
+  </suite> <!-- Amazon Automation Suite -->
+</testng-results>
