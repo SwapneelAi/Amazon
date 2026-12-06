@@ -1,5 +1,14 @@
 pipeline {
     agent any
+    
+     parameters {
+        choice(
+            name: 'TEST_TYPE',
+            choices: ['Smoke', 'Regression', 'Sanity'],
+            description: 'Select the type of automation testing'
+        )
+    }
+    
     stages {
         stage('Checkout') {
             steps {
@@ -20,7 +29,7 @@ pipeline {
             }
         }
     }
-
+    
     post {
         always {
             // Publish TestNG Results
