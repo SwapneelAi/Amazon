@@ -24,6 +24,7 @@ pipeline {
 
         stage('Test') {
             steps {
+				echo "Selected Test Type: ${params.TEST_TYPE}"
                 bat 'mvn test'
             }
         }
