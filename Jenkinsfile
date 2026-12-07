@@ -2,33 +2,53 @@ pipeline {
     agent any
 
     parameters {
-        choice(name: 'TEST_TYPE',
-               choices: ['smoke', 'sanity', 'regression'],
-               description: 'Select the type of automation testing')
+        choice(
+            name: 'TEST_TYPE',
+            choices: ['Smoke', 'Regression', 'Sanity'],
+            description: 'Select the type of automation testing'
+        )
     }
 
     stages {
 
         stage('Checkout') {
             steps {
-                checkout scm
+                git branch: 'main',
+                    url: 'https://github.com/SwapneelAi/Amazon'
             }
         }
 
         stage('Build') {
             steps {
-                bat 'mvn clean test-compile'
+                bat 'mvn clean compile'
             }
         }
 
-        stage('Test') {
+        stage('Parallel Test Execution') {
+            parallel {
+
+            stage('Smoke Testing') {
             steps {
-                echo "Running ${params.TEST_TYPE} tests"
-                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
-                    bat "mvn surefire:test -Dtestng.suiteXmlFile=src/test/resources/testng-${params.TEST_TYPE}.xml"
-                }
+                echo 'Executing Smoke Tests'
+                bat 'mvn test -Dtestng.suiteXmlFile=src/test/resources/testng-smoke.xml'
             }
         }
+
+        stage('Sanity Testing') {
+            steps {
+                echo 'Executing Sanity Tests'
+                bat 'mvn test -Dtestng.suiteXmlFile=src/test/resources/testng-sanity.xml'
+            }
+        }
+
+        stage('Regression Testing') {
+            steps {
+                echo 'Executing Regression Tests'
+                bat 'mvn test -Dtestng.suiteXmlFile=src/test/resources/testng-regression.xml'
+            }
+        }
+    }
+}
     }
 
     post {
@@ -39,12 +59,13 @@ pipeline {
                              allowEmptyArchive: true
 
             publishHTML([
-                allowMissing: true,
+                allowMissing: false,
                 alwaysLinkToLastBuild: true,
                 keepAll: true,
                 reportDir: 'test-output',
                 reportFiles: 'ExtentReport_*/ExtentReport.html',
                 reportName: 'ExtentReports',
+                reportTitles: 'ExtentReports',
                 useWrapperFileDirectly: true
             ])
         }
