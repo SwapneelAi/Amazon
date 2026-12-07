@@ -59,7 +59,7 @@ pipeline {
                              allowEmptyArchive: true
 
             publishHTML([
-                allowMissing: false,
+                allowMissing: true,
                 alwaysLinkToLastBuild: true,
                 keepAll: true,
                 reportDir: 'test-output',
@@ -69,5 +69,21 @@ pipeline {
                 useWrapperFileDirectly: true
             ])
         }
+        
+         success {
+        	echo 'Amazon Automation Pipeline PASSED!'
+    	}
+
+    	failure {
+        	echo 'Amazon Automation Pipeline FAILED!'
+    	}
+
+    	unstable {
+        	echo 'Amazon Automation Pipeline is UNSTABLE!'
+    	}
+
+    	cleanup {
+        	echo 'Pipeline cleanup completed'
+    	}
     }
 }
