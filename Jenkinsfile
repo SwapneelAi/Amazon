@@ -1,18 +1,21 @@
+
 pipeline {
     agent any
-     parameters {
+
+    parameters {
         choice(
             name: 'TEST_TYPE',
             choices: ['Smoke', 'Regression', 'Sanity'],
             description: 'Select the type of automation testing'
         )
     }
-    
+
     stages {
+
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/SwapneelAi/Amazon.git'
+                    url: 'https://github.com/SwapneelAi/Amazon'
             }
         }
 
@@ -22,24 +25,40 @@ pipeline {
             }
         }
 
-        stage('Test') {
+        stage('Parallel Test Execution') {
+    		parallel {
+
+        	stage('Smoke Testing') {
             steps {
-				echo "Selected Test Type: ${params.TEST_TYPE}"
-                bat 'mvn test'
+                echo 'Executing Smoke Tests'
+                bat 'mvn test -Dtestng.suiteXmlFile=src/test/resources/testng-smoke.xml'
+            }
+        }
+
+        stage('Sanity Testing') {
+            steps {
+                echo 'Executing Sanity Tests'
+                bat 'mvn test -Dtestng.suiteXmlFile=src/test/resources/testng-sanity.xml'
+            }
+        }
+
+        stage('Regression Testing') {
+            steps {
+                echo 'Executing Regression Tests'
+                bat 'mvn test -Dtestng.suiteXmlFile=src/test/resources/testng-regression.xml'
             }
         }
     }
-    
+}
+    }
+
     post {
         always {
-            // Publish TestNG Results
             testNG reportFilenamePattern: '**/target/surefire-reports/testng-results.xml'
 
-            // Archive Selenium Failure Screenshots
             archiveArtifacts artifacts: 'test-output/screenshots/*.png',
                              allowEmptyArchive: true
 
-            // Publish ExtentReports HTML
             publishHTML([
                 allowMissing: false,
                 alwaysLinkToLastBuild: true,
