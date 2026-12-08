@@ -1,11 +1,10 @@
 pipeline {
     agent any
-    
+
     environment {
-    BROWSER = 'Chrome'
-    ENVIRONMENT = 'QA'
-    APP_URL = 'https://www.amazon.in/'
-	}
+        ENVIRONMENT = 'QA'
+        APP_URL = 'https://www.amazon.in/'
+    }
 
     parameters {
         choice(
@@ -16,20 +15,20 @@ pipeline {
     }
 
     stages {
-		stage('Display Configuration') {
-			steps {
-				echo "Browser: ${env.BROWSER}"
-				echo "Environment: ${env.ENVIRONMENT}"
-				echo "Application URL: ${env.APP_URL}"
-    			}
-		}
 
         stage('Checkout') {
-			steps {
-				git branch: 'main',
-				url: 'https://github.com/SwapneelAi/Amazon'
-				}
-			}
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/SwapneelAi/Amazon.git'
+            }
+        }
+
+        stage('Display Configuration') {
+            steps {
+                echo "Environment: ${env.ENVIRONMENT}"
+                echo "Application URL: ${env.APP_URL}"
+            }
+        }
 
         stage('Build') {
             steps {
@@ -37,39 +36,53 @@ pipeline {
             }
         }
 
-        stage('Parallel Test Execution') {
+        stage('Cross Browser Testing') {
             parallel {
 
-            stage('Smoke Testing') {
-            steps {
-                echo 'Executing Smoke Tests'
-                bat 'mvn test -Dtestng.suiteXmlFile=src/test/resources/testng-smoke.xml'
+                stage('Chrome Testing') {
+                    environment {
+                        BROWSER = 'Chrome'
+                    }
+                    steps {
+                        echo "Executing tests on ${env.BROWSER}"
+                        bat 'mvn test'
+                    }
+                }
+
+                stage('Firefox Testing') {
+                    environment {
+                        BROWSER = 'Firefox'
+                    }
+                    steps {
+                        echo "Executing tests on ${env.BROWSER}"
+                        bat 'mvn test'
+                    }
+                }
+
+                stage('Edge Testing') {
+                    environment {
+                        BROWSER = 'Edge'
+                    }
+                    steps {
+                        echo "Executing tests on ${env.BROWSER}"
+                        bat 'mvn test'
+                    }
+                }
             }
         }
-
-        stage('Sanity Testing') {
-            steps {
-                echo 'Executing Sanity Tests'
-                bat 'mvn test -Dtestng.suiteXmlFile=src/test/resources/testng-sanity.xml'
-            }
-        }
-
-        stage('Regression Testing') {
-            steps {
-	                echo 'Executing Regression Tests'
-	                bat 'mvn test -Dtestng.suiteXmlFile=src/test/resources/testng-regression.xml'
-            			}
-        			}
-    			}
-		}
     }
 
     post {
-        always {
-            testNG reportFilenamePattern: '**/target/surefire-reports/testng-results.xml'
 
-            archiveArtifacts artifacts: 'test-output/screenshots/*.png',
-                             allowEmptyArchive: true
+        always {
+            echo 'Pipeline execution completed'
+
+            testNG reportFilenamePattern:
+                '**/target/surefire-reports/testng-results.xml'
+
+            archiveArtifacts artifacts:
+                'test-output/screenshots/*.png',
+                allowEmptyArchive: true
 
             publishHTML([
                 allowMissing: true,
@@ -82,21 +95,21 @@ pipeline {
                 useWrapperFileDirectly: true
             ])
         }
-        
-         success {
-        	echo 'Amazon Automation Pipeline PASSED!'
-    	}
 
-    	failure {
-        	echo 'Amazon Automation Pipeline FAILED!'
-    	}
+        success {
+            echo 'Amazon Automation Pipeline PASSED!'
+        }
 
-    	unstable {
-        	echo 'Amazon Automation Pipeline is UNSTABLE!'
-    	}
+        failure {
+            echo 'Amazon Automation Pipeline FAILED!'
+        }
 
-    	cleanup {
-        	echo 'Pipeline cleanup completed'
-    	}
+        unstable {
+            echo 'Amazon Automation Pipeline is UNSTABLE!'
+        }
+
+        cleanup {
+            echo 'Pipeline cleanup completed'
+        }
     }
 }
