@@ -1,5 +1,11 @@
 pipeline {
     agent any
+    
+    environment {
+    BROWSER = 'Chrome'
+    ENVIRONMENT = 'QA'
+    APP_URL = 'https://www.amazon.in/'
+	}
 
     parameters {
         choice(
@@ -10,13 +16,20 @@ pipeline {
     }
 
     stages {
+		stage('Display Configuration') {
+			steps {
+				echo "Browser: ${env.BROWSER}"
+				echo "Environment: ${env.ENVIRONMENT}"
+				echo "Application URL: ${env.APP_URL}"
+    			}
+		}
 
         stage('Checkout') {
-            steps {
-                git branch: 'main',
-                    url: 'https://github.com/SwapneelAi/Amazon'
-            }
-        }
+			steps {
+				git branch: 'main',
+				url: 'https://github.com/SwapneelAi/Amazon'
+				}
+			}
 
         stage('Build') {
             steps {
@@ -43,12 +56,12 @@ pipeline {
 
         stage('Regression Testing') {
             steps {
-                echo 'Executing Regression Tests'
-                bat 'mvn test -Dtestng.suiteXmlFile=src/test/resources/testng-regression.xml'
-            }
-        }
-    }
-}
+	                echo 'Executing Regression Tests'
+	                bat 'mvn test -Dtestng.suiteXmlFile=src/test/resources/testng-regression.xml'
+            			}
+        			}
+    			}
+		}
     }
 
     post {
