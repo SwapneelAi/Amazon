@@ -18,8 +18,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/SwapneelAi/Amazon.git'
+                checkout scm
             }
         }
 
@@ -32,7 +31,7 @@ pipeline {
 
         stage('Build') {
             steps {
-                bat 'mvn clean compile'
+                bat 'mvn -B clean compile'
             }
         }
 
@@ -40,76 +39,55 @@ pipeline {
             parallel {
 
                 stage('Chrome Testing') {
-                    environment {
-                        BROWSER = 'Chrome'
-                    }
-                    steps {
-                        echo "Executing tests on ${env.BROWSER}"
-                        bat 'mvn test'
-                    }
+                    environment { BROWSER = 'Chrome' }
+                    steps { script { runTests() } }
                 }
 
                 stage('Firefox Testing') {
-                    environment {
-                        BROWSER = 'Firefox'
-                    }
-                    steps {
-                        echo "Executing tests on ${env.BROWSER}"
-                        bat 'mvn test'
-                    }
+                    environment { BROWSER = 'Firefox' }
+                    steps { script { runTests() } }
                 }
 
                 stage('Edge Testing') {
-                    environment {
-                        BROWSER = 'Edge'
-                    }
-                    steps {
-                        echo "Executing tests on ${env.BROWSER}"
-                        bat 'mvn test'
-                    }
+                    environment { BROWSER = 'Edge' }
+                    steps { script { runTests() } }
                 }
             }
         }
     }
 
     post {
+        always   { echo 'Pipeline execution completed' }
+        success  { echo 'Amazon Automation Pipeline PASSED!' }
+        failure  { echo 'Amazon Automation Pipeline FAILED!' }
+        unstable { echo 'Amazon Automation Pipeline is UNSTABLE!' }
+        cleanup  { echo 'Pipeline cleanup completed' }
+    }
+}
 
-        always {
-            echo 'Pipeline execution completed'
+def runTests() {
+    def suite = "testng-${params.TEST_TYPE.toLowerCase()}.xml"
 
-            testNG reportFilenamePattern:
-                '**/target/surefire-reports/testng-results.xml'
+    ws("${env.WORKSPACE}_${env.BROWSER}") {
+        checkout scm
+        echo "Executing ${params.TEST_TYPE} tests on ${env.BROWSER}"
 
-            archiveArtifacts artifacts:
-                'test-output/screenshots/*.png',
-                allowEmptyArchive: true
-
-            publishHTML([
-                allowMissing: true,
-                alwaysLinkToLastBuild: true,
-                keepAll: true,
-                reportDir: 'test-output',
-                reportFiles: 'ExtentReport_*/ExtentReport.html',
-                reportName: 'ExtentReports',
-                reportTitles: 'ExtentReports',
-                useWrapperFileDirectly: true
-            ])
+        catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+            bat "mvn -B clean test -Dtestng.suiteXmlFile=src/test/resources/${suite}"
         }
 
-        success {
-            echo 'Amazon Automation Pipeline PASSED!'
-        }
+        junit allowEmptyResults: true, testResults: 'target/surefire-reports/TEST-*.xml'
 
-        failure {
-            echo 'Amazon Automation Pipeline FAILED!'
-        }
+        archiveArtifacts artifacts: 'test-output/screenshots/*.png', allowEmptyArchive: true
 
-        unstable {
-            echo 'Amazon Automation Pipeline is UNSTABLE!'
-        }
-
-        cleanup {
-            echo 'Pipeline cleanup completed'
-        }
+        publishHTML([
+            allowMissing: true,
+            alwaysLinkToLastBuild: true,
+            keepAll: true,
+            reportDir: 'test-output',
+            reportFiles: 'ExtentReport_*/ExtentReport.html',
+            reportName: "ExtentReports-${env.BROWSER}",
+            useWrapperFileDirectly: true
+        ])
     }
 }
