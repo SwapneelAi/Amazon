@@ -32,7 +32,7 @@ pipeline {
 
         stage('Build') {
             steps {
-                bat 'mvn clean compile'
+                bat 'mvn test "-Dtestng.suiteXmlFile=src/test/resources/testng.xml"'
             }
         }
 
