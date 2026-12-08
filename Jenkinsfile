@@ -73,7 +73,7 @@ def runTests() {
         echo "Executing ${params.TEST_TYPE} tests on ${env.BROWSER}"
 
         catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
-            bat "mvn -B clean test -Dtestng.suiteXmlFile=src/test/resources/${suite}"
+            bat "mvn -B clean test -Dtestng.suiteXmlFile=src/test/resources/${suite} -Dheadless=true"
         }
 
         junit allowEmptyResults: true, testResults: 'target/surefire-reports/TEST-*.xml'
