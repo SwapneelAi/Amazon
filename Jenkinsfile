@@ -1,6 +1,6 @@
 pipeline {
     agent any
-
+	// Testing Jenkins Poll SCM trigger
     environment {
         ENVIRONMENT = 'QA'
         APP_URL = 'https://www.amazon.in/'
